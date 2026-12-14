@@ -1,25 +1,14 @@
 class Solution {
     public int[] sortedSquares(int[] nums) {
-        
         int n=nums.length;
-        int right=n-1;
-        int left=0;
-        int arr[]=new int[n];
-        int k=0;
-        for(int i=n-1;i>=0;i--)
+
+        for(int i=0;i<n;i++)
         {
-            if(Math.abs(nums[left])>Math.abs(nums[right]))
-            {
-              arr[i]=nums[left]*nums[left];
-              left++;
-            }
-            else{
-                arr[i]=nums[right]*nums[right];
-                right--;
-            }
+           
+         nums[i]=Math.abs(nums[i]*nums[i]);
+        
         }
-
-        return arr;
-
+        Arrays.sort(nums);
+        return nums;
     }
 }
