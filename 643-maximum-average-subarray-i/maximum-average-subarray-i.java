@@ -1,20 +1,27 @@
 class Solution {
     public double findMaxAverage(int[] nums, int k) {
         int n=nums.length;
-        Double sum=0.0;
-        for(int i=0;i<k;i++)
+        int sum=0;
+        int left=0;
+        int right=0;
+        double avg=0.0;
+        double max=Double.NEGATIVE_INFINITY;
+        while(right<n)
         {
-           sum+=nums[i];
+            sum+=nums[right];
+            if((right-left+1)>k)
+            {
+               sum-=nums[left];
+               left++;
+            }
+            if((right-left+1)==k)
+            {
+            avg=(double)sum/k;
+            max=Math.max(avg,max);
+            }
+            right++;
         }
-    double ans=0.0;
-        double max=sum/k;
-        for(int i=k;i<n;i++)
-        {
-            sum-=nums[i-k];
-            sum+=nums[i];
-            ans=sum/k;
-            max=Math.max(ans,max);
-        }
+
         return max;
     }
 }
