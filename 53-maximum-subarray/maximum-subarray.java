@@ -1,13 +1,15 @@
 class Solution {
     public int maxSubArray(int[] nums) {
-        int n=nums.length;
-        int current=nums[0];
-        int answer=nums[0];
-        for(int i=1;i<n;i++)
-        {
-            current=Math.max(nums[i],current+nums[i]);
-            answer=Math.max(current,answer);
+        //    public int maxSubArray(int[] nums) {
+        int sum =0;
+        int max = Integer.MIN_VALUE;
+        for(int a : nums){
+            sum+= a;
+            max= Math.max(sum,max);
+            if(sum < 0){
+                sum =0;
+            }
         }
-        return answer;
+        return max;
     }
 }
